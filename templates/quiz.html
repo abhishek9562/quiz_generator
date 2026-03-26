@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f1f5f9; display: flex; justify-content: center; padding-top: 50px; }
+        .card { background: white; padding: 40px; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); width: 500px; }
+        .header { display: flex; justify-content: space-between; font-weight: bold; color: #6366f1; margin-bottom: 20px; }
+        .option { display: block; background: #f8fafc; padding: 15px; margin: 10px 0; border-radius: 12px; cursor: pointer; border: 2px solid #e2e8f0; transition: 0.2s; }
+        .option:hover { border-color: #4f46e5; background: #f5f3ff; }
+        button { width: 100%; padding: 15px; border: none; border-radius: 12px; background: #4f46e5; color: white; font-weight: bold; margin-top: 20px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="header">
+            <span>Q {{ q_num }} / 10</span>
+            <span id="timer" style="color:red">05:00</span>
+        </div>
+        <h3>{{ question.q }}</h3>
+        <form id="quizForm" method="POST">
+            <input type="hidden" name="correct_a" value="{{ question.a }}">
+            {% for opt in question.options %}
+            <label class="option">
+                <input type="radio" name="answer" value="{{ opt }}" required> {{ opt }}
+            </label>
+            {% endfor %}
+            <button type="submit">Next Question</button>
+        </form>
+    </div>
+    <script>
+        let timeLeft = 300;
+        setInterval(() => {
+            timeLeft--;
+            let m = Math.floor(timeLeft/60);
+            let s = timeLeft % 60;
+            document.getElementById('timer').innerText = `${m}:${s<10?'0':''}${s}`;
+            if (timeLeft <= 0) document.getElementById('quizForm').submit();
+        }, 1000);
+    </script>
+</body>
+</html>

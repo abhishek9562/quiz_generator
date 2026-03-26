@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Leaderboard</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f1f5f9; display: flex; justify-content: center; padding-top: 50px; }
+        .card { background: white; padding: 40px; border-radius: 20px; width: 400px; text-align: center; }
+        table { width: 100%; margin-top: 20px; border-collapse: collapse; }
+        th, td { padding: 12px; border-bottom: 1px solid #eee; }
+        a { text-decoration: none; color: #4f46e5; font-weight: bold; display: block; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🏆 Top Scorers</h1>
+        <table>
+            <tr><th>Name</th><th>Score</th></tr>
+            {% for s in scores %}
+            <tr><td>{{ s.name }}</td><td>{{ s.score }}/10</td></tr>
+            {% endfor %}
+        </table>
+        <a href="/">Try Again</a>
+    </div>
+</body>
+</html>
